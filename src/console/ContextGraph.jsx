@@ -41,17 +41,19 @@ export default function ContextGraph({
       />
       <canvas ref={canvasRef} className="absolute inset-0" />
 
-      {/* HUD — top left: identity + live counters */}
+      {/* HUD — top left: identity + live counters with overlay */}
       <div className="absolute top-3 left-4 pointer-events-none select-none">
-        <div className="kicker text-mut">Unified Use-Case Context Graph</div>
-        <div className="mt-1.5 flex items-baseline gap-4 font-display">
-          <div>
-            <span className="text-[17px] font-semibold text-body tabular-nums">{entities}</span>
-            <span className="ml-1.5 text-[10.5px] uppercase tracking-wide2 text-dim">entities</span>
-          </div>
-          <div>
-            <span className="text-[17px] font-semibold text-body tabular-nums">{relationships}</span>
-            <span className="ml-1.5 text-[10.5px] uppercase tracking-wide2 text-dim">relationships</span>
+        <div className="px-3.5 py-3 rounded-lg bg-panel/85 hairline backdrop-blur-sm">
+          <div className="kicker text-mut mb-2">Unified Use-Case Context Graph</div>
+          <div className="flex items-baseline gap-5 font-display">
+            <div>
+              <span className="text-[18px] font-semibold text-exl tabular-nums">{entities}</span>
+              <span className="ml-1.5 text-[10px] uppercase tracking-wide2 text-dim">entities</span>
+            </div>
+            <div>
+              <span className="text-[18px] font-semibold text-exl tabular-nums">{relationships}</span>
+              <span className="ml-1.5 text-[10px] uppercase tracking-wide2 text-dim">relationships</span>
+            </div>
           </div>
         </div>
       </div>

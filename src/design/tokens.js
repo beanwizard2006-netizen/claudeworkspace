@@ -18,5 +18,5 @@ export const NODE_KIND = {
   info: { color: COLORS.cyan, label: 'Information' },
   decision: { color: COLORS.mint, label: 'Decision' },
   expertise: { color: COLORS.violet, label: 'Expertise' },
-  outcome: { color: COLORS.exlBright, label: 'Outcome' },
+  outcome: { color: '#FF6B35', label: 'Outcome' }, // distinct coral-orange
 }

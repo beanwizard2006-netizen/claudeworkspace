@@ -374,13 +374,14 @@ export class ContextGraphEngine {
     }
 
     // labels — priority-sorted with collision culling so text never overlaps
+    // only show domain function (hub) labels by default; others appear on hover or in traversal path
     ctx.textAlign = 'center'
     const candidates = []
     for (const n of this.nodes) {
       if (n.x == null) continue
       const inPath = hlState && hlState.set.has(n)
       const isHover = this.hoverNode === n
-      let show = n.kind === 'hub' || n.size >= 2 || isHover || inPath
+      let show = n.kind === 'hub' || isHover || inPath
       let labelAlpha = inPath ? 1 : n.kind === 'hub' ? 0.92 * dimmed : 0.62 * dimmed
       if (n.ephemeral && !isHover) {
         const age = (ts - n.born) / 1000

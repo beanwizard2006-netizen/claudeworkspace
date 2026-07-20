@@ -7,6 +7,7 @@ import RailConnectors from './RailConnectors'
 import ContextGraph from './ContextGraph'
 import ChatPanel from './ChatPanel'
 import ContextPanel from './ContextPanel'
+import ClaimExamples from './ClaimExamples'
 
 // ---- agent runtime ----------------------------------------------------------
 function useAgents() {
@@ -82,6 +83,7 @@ export default function ConsoleView() {
   const [lastEvent, setLastEvent] = useState(null)
   const [stats, setStats] = useState({ nodes: 0, edges: 0 })
   const [context, setContext] = useState({ mode: 'idle' }) // idle | retrieving | result
+  const [viewMode, setViewMode] = useState('console') // console | claims
 
   // continuous ingestion — connectors read & process, graph grows
   useEffect(() => {
@@ -153,24 +155,57 @@ export default function ConsoleView() {
   }, [])
 
   return (
-    <div className="flex-1 flex min-h-0">
-      <RailConnectors
-        connectorPulse={connectorPulse}
-        agents={agents}
-        onTrigger={trigger}
-      />
-      <main className="flex-1 flex flex-col min-w-0 min-h-0">
-        <ContextGraph
-          engineRef={engineRef}
-          reducedMotion={reducedMotion}
-          lastEvent={lastEvent}
-          stats={stats}
-          onStats={setStats}
-          retrieving={context.mode === 'retrieving'}
-        />
-        <ChatPanel messages={messages} busy={busy} onSend={send} onPath={rehighlight} />
-      </main>
-      <ContextPanel context={context} stats={stats} />
+    <div className="flex-1 flex flex-col min-h-0">
+      {/* tab switcher */}
+      <div className="shrink-0 border-b border-line bg-[#0A0A0F] px-4 py-3 flex items-center gap-3">
+        <button
+          onClick={() => setViewMode('console')}
+          className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+            viewMode === 'console'
+              ? 'bg-exl text-white'
+              : 'text-dim hover:text-body bg-transparent'
+          }`}
+        >
+          Console
+        </button>
+        <button
+          onClick={() => setViewMode('claims')}
+          className={`px-3 py-1.5 rounded-md text-[12px] font-medium transition-all ${
+            viewMode === 'claims'
+              ? 'bg-exl text-white'
+              : 'text-dim hover:text-body bg-transparent'
+          }`}
+        >
+          Claims Explorer
+        </button>
+      </div>
+
+      {/* main content */}
+      <div className="flex-1 flex min-h-0 min-w-0">
+        {viewMode === 'console' ? (
+          <>
+            <RailConnectors
+              connectorPulse={connectorPulse}
+              agents={agents}
+              onTrigger={trigger}
+            />
+            <main className="flex-1 flex flex-col min-w-0 min-h-0">
+              <ContextGraph
+                engineRef={engineRef}
+                reducedMotion={reducedMotion}
+                lastEvent={lastEvent}
+                stats={stats}
+                onStats={setStats}
+                retrieving={context.mode === 'retrieving'}
+              />
+              <ChatPanel messages={messages} busy={busy} onSend={send} onPath={rehighlight} />
+            </main>
+            <ContextPanel context={context} stats={stats} />
+          </>
+        ) : (
+          <ClaimExamples />
+        )}
+      </div>
     </div>
   )
 }

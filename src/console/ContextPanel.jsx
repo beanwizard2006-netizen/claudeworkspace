@@ -121,21 +121,36 @@ function RetrievingState({ query }) {
 }
 
 function ResultState({ query, resp }) {
+  // calculate overall confidence from source relevance scores
+  const confidence =
+    resp.sources.length > 0
+      ? Math.round(resp.sources.reduce((sum, s) => sum + s.rel, 0) / resp.sources.length)
+      : 0
+
   return (
-    <div className="space-y-5">
+    <div className=”space-y-5”>
+      {/* confidence score */}
+      <div className=”px-3 py-3 rounded-lg bg-exl/10 border border-exl/25”>
+        <div className=”text-[10px] uppercase tracking-wide text-exl mb-2”>Confidence score</div>
+        <div className=”flex items-baseline justify-between”>
+          <div className=”text-[24px] font-semibold text-exl tabular-nums”>{confidence}%</div>
+          <div className=”text-[11px] text-dim”>based on {resp.sources.length} sources</div>
+        </div>
+      </div>
+
       {query && (
-        <div className="px-3 py-2.5 rounded-lg bg-panel hairline">
-          <div className="text-[10px] uppercase tracking-wide2 text-dim mb-1">Query</div>
-          <div className="text-[12.5px] text-body leading-snug">“{query}”</div>
+        <div className=”px-3 py-2.5 rounded-lg bg-panel hairline”>
+          <div className=”text-[10px] uppercase tracking-wide2 text-dim mb-1”>Query</div>
+          <div className=”text-[12.5px] text-body leading-snug”>”{query}”</div>
         </div>
       )}
       <div>
-        <div className="kicker text-dim mb-2.5">Traversal path</div>
+        <div className=”kicker text-dim mb-2.5”>Traversal path</div>
         <PathSteps path={resp.path} />
       </div>
       <div>
-        <div className="kicker text-dim mb-2">Grounding sources · {resp.sources.length}</div>
-        <div className="space-y-[6px]">
+        <div className=”kicker text-dim mb-2”>Grounding sources · {resp.sources.length}</div>
+        <div className=”space-y-[6px]”>
           {resp.sources.map((s, i) => (
             <SourceCard key={s.name} s={s} i={i} />
           ))}
