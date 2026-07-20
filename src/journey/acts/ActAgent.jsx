@@ -102,7 +102,7 @@ export default function ActAgent({ sectionRef, reduced }) {
           </svg>
         </div>
 
-        <ActCopy index="07" name="Act" title={<>Agents that work like your best people.</>} className="order-2">
+        <ActCopy index="08" name="Act" title={<>Agents that work like your best people.</>} className="order-2">
           Expert agents execute the task with full context — every step traceable,
           every action reinforcing proven decision patterns and flagging
           anti-patterns before they spread.

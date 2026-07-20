@@ -136,6 +136,10 @@ function ResultState({ query, resp }) {
           <div className="text-[24px] font-semibold text-exl tabular-nums">{confidence}%</div>
           <div className="text-[11px] text-dim">based on {resp.sources.length} sources</div>
         </div>
+        <div className="mt-2 pt-2 border-t border-exl/15 text-[10.5px] leading-relaxed text-dim">
+          Mean relevance of the {resp.sources.length} grounding source
+          {resp.sources.length === 1 ? '' : 's'} on the traversal path below.
+        </div>
       </div>
 
       {query && (

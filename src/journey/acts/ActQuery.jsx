@@ -44,7 +44,7 @@ export default function ActQuery({ sectionRef, reduced }) {
   return (
     <ActShell height="230vh" sectionRef={ref}>
       <div className="w-full grid grid-cols-[minmax(340px,40%)_1fr] items-center gap-[4vw] px-[6.5vw]">
-        <ActCopy index="06" name="Ask" title={<>Ask like a colleague. Retrieve like a machine.</>}>
+        <ActCopy index="07" name="Ask" title={<>Ask like a colleague. Retrieve like a machine.</>}>
           A question traverses the unified graph along the lowest-latency path and
           returns an answer grounded in the exact policies, regulations and
           expertise it touched — explainable end to end.
