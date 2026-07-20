@@ -141,7 +141,7 @@ function ResultState({ query, resp }) {
       {query && (
         <div className=”px-3 py-2.5 rounded-lg bg-panel hairline”>
           <div className=”text-[10px] uppercase tracking-wide2 text-dim mb-1”>Query</div>
-          <div className=”text-[12.5px] text-body leading-snug”>”{query}”</div>
+          <div className=”text-[12.5px] text-body leading-snug”>&quot;{query}&quot;</div>
         </div>
       )}
       <div>
