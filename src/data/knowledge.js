@@ -160,6 +160,38 @@ export const CONNECTORS = [
     feeds: ['hub-compliance'],
     spawnLabels: ['TX DOI bulletin', 'FL rule change', 'NAIC model update', 'Rate filing'],
   },
+  {
+    id: 'con-ml',
+    name: 'ML Models',
+    system: 'Model serving · in-house',
+    kind: 'info',
+    feeds: ['hub-fraud', 'dec-fraudassess'],
+    spawnLabels: ['Fraud score', 'Anomaly detection', 'Pattern match', 'Prediction', 'Confidence interval'],
+  },
+  {
+    id: 'con-api',
+    name: 'Third-party APIs',
+    system: 'ISO · LEXIS · VIN decode',
+    kind: 'info',
+    feeds: ['hub-claims', 'hub-underwriting'],
+    spawnLabels: ['Theft history', 'VIN data', 'Weather history', 'MLS record', 'Bankruptcy check'],
+  },
+  {
+    id: 'con-analytics',
+    name: 'Analytics Platform',
+    system: 'Snowflake · dbt',
+    kind: 'info',
+    feeds: ['hub-claims', 'hub-fraud', 'hub-subro'],
+    spawnLabels: ['Cohort analysis', 'Settlement trend', 'Recovery rate', 'Loss ratio', 'Time-to-close'],
+  },
+  {
+    id: 'con-unstructured',
+    name: 'Unstructured Data',
+    system: 'OCR · speech-to-text',
+    kind: 'info',
+    feeds: ['hub-claims', 'dec-liability'],
+    spawnLabels: ['Claim photo analysis', 'Audio interview transcript', 'Handwritten note OCR', 'Video frame extraction'],
+  },
 ]
 
 // ---- retrieved-context sources shown in the right panel ---------------------

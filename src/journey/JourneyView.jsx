@@ -5,6 +5,7 @@ import Spine from './Spine'
 import { Opening, Finale } from './acts/Bookends'
 import ActConnect from './acts/ActConnect'
 import ActSemantic from './acts/ActSemantic'
+import ActDynamicClaim from './acts/ActDynamicClaim'
 import MergeStage from './acts/MergeStage'
 import ActQuery from './acts/ActQuery'
 import ActAgent from './acts/ActAgent'
@@ -16,6 +17,7 @@ export default function JourneyView() {
     opening: useRef(null),
     connect: useRef(null),
     semantic: useRef(null),
+    dynamicClaim: useRef(null),
     stage: useRef(null),
     ask: useRef(null),
     act: useRef(null),
@@ -41,6 +43,7 @@ export default function JourneyView() {
         at(refs.connect, 0.665, 0.28),
         at(refs.connect, 0.665, 0.62),
         at(refs.semantic, 0.35, 0.45),
+        at(refs.dynamicClaim, 0.65, 0.5),
         at(refs.stage, 0.5, 0.06),
         at(refs.stage, 0.5, 0.96),
         at(refs.ask, 0.67, 0.4),
@@ -73,6 +76,7 @@ export default function JourneyView() {
         <Opening sectionRef={refs.opening} />
         <ActConnect sectionRef={refs.connect} reduced={reduced} />
         <ActSemantic sectionRef={refs.semantic} reduced={reduced} />
+        <ActDynamicClaim sectionRef={refs.dynamicClaim} reduced={reduced} />
         <MergeStage sectionRef={refs.stage} reduced={reduced} />
         <ActQuery sectionRef={refs.ask} reduced={reduced} />
         <ActAgent sectionRef={refs.act} reduced={reduced} />

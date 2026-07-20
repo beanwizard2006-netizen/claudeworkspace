@@ -37,6 +37,34 @@ export const GLYPHS = {
       <path d="M5.5 14.5h6M8.5 5.5v9" stroke="currentColor" strokeWidth="1.2" />
     </>
   ),
+  'con-ml': (
+    <>
+      <circle cx="5.5" cy="6.5" r="2" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      <circle cx="11.5" cy="6.5" r="2" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      <circle cx="8.5" cy="12" r="2" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M7 7.5L8 10.5M10 7.5L9 10.5" stroke="currentColor" strokeWidth="1" />
+    </>
+  ),
+  'con-api': (
+    <>
+      <rect x="2.5" y="3.5" width="12" height="9.5" rx="1" fill="none" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M5 8h7M5 10h7" stroke="currentColor" strokeWidth="1.1" />
+      <circle cx="4" cy="7" r="0.8" fill="currentColor" />
+      <circle cx="4" cy="9.5" r="0.8" fill="currentColor" />
+    </>
+  ),
+  'con-analytics': (
+    <>
+      <path d="M3 11.5v-4h3v4M7.5 11.5v-6h3v6M12 11.5v-2.5h3v2.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M3 11.5h12" stroke="currentColor" strokeWidth="1.2" />
+    </>
+  ),
+  'con-unstructured': (
+    <>
+      <path d="M3 5.5h5.5M3 8.5h5.5M3 11.5h5.5M9.5 5.5h3.5M9.5 8.5h3.5M9.5 11.5h3.5" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M2.5 3h12v10h-12v-10z" fill="none" stroke="currentColor" strokeWidth="1.3" />
+    </>
+  ),
 }
 
 function Connector({ con, pulse }) {

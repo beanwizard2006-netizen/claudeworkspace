@@ -3,16 +3,22 @@ import { ActShell, ActCopy, useScrollTimeline } from '../shared'
 import { CONNECTORS } from '../../data/knowledge'
 import { GLYPHS } from '../../console/RailConnectors'
 
-// Card layout inside the 600×540 visual stage.
+// Card layout for 10 connectors - 5 on each side funneling to junction
 const POS = [
-  { x: 12, y: 22 },
-  { x: 322, y: 22 },
-  { x: 12, y: 138 },
-  { x: 322, y: 138 },
-  { x: 12, y: 254 },
-  { x: 322, y: 254 },
+  // left column (5)
+  { x: 12, y: 12 },
+  { x: 12, y: 85 },
+  { x: 12, y: 158 },
+  { x: 12, y: 231 },
+  { x: 12, y: 304 },
+  // right column (5)
+  { x: 322, y: 12 },
+  { x: 322, y: 85 },
+  { x: 322, y: 158 },
+  { x: 322, y: 231 },
+  { x: 322, y: 304 },
 ]
-const JUNCTION = { x: 300, y: 486 }
+const JUNCTION = { x: 300, y: 420 }
 
 const FRAGMENTS = [
   { t: 'FNOL #5521', x: 118, y: 372 },
@@ -23,8 +29,9 @@ const FRAGMENTS = [
 
 function streamPath(i) {
   const sx = POS[i].x + 133
-  const sy = POS[i].y + 74
-  return `M ${sx} ${sy} C ${sx} ${sy + 110}, ${JUNCTION.x} ${JUNCTION.y - 130}, ${JUNCTION.x} ${JUNCTION.y - 10}`
+  const sy = POS[i].y + 37
+  const dx = JUNCTION.x - sx
+  return `M ${sx} ${sy} Q ${sx + dx * 0.5} ${(sy + JUNCTION.y) * 0.5}, ${JUNCTION.x} ${JUNCTION.y - 8}`
 }
 
 export default function ActConnect({ sectionRef, reduced }) {
@@ -43,17 +50,18 @@ export default function ActConnect({ sectionRef, reduced }) {
   )
 
   return (
-    <ActShell height="175vh" sectionRef={ref}>
-      <div className="w-full grid grid-cols-[minmax(340px,42%)_1fr] items-center gap-[4vw] px-[6.5vw]">
-        <ActCopy index="01" name="Connect" title={<>Six insurance systems.<br />One continuous stream.</>}>
-          Connectors ingest claims, policies, CRM touchpoints, email, documents and
-          regulatory feeds as they happen — structured and unstructured together,
-          with nothing waiting for a batch window.
+    <ActShell height="200vh" sectionRef={ref}>
+      <div className="w-full grid grid-cols-[minmax(340px,42%)_1fr] items-start gap-[4vw] px-[6.5vw] pt-[8vw]">
+        <ActCopy index="01" name="Connect" title={<>Enterprise data ingestion.<br />One continuous stream.</>}>
+          Connectors ingest from core business systems, ML models, third-party APIs, analytics platforms,
+          and unstructured data sources — structured and unstructured together,
+          with nothing waiting for a batch window. Each connector feeds domain
+          context into the graph in real time.
         </ActCopy>
 
-        <div className="relative w-[600px] h-[540px] max-w-full justify-self-center">
+        <div className="relative w-[600px] h-[400px] max-w-full justify-self-center">
           {/* streams */}
-          <svg className="absolute inset-0 w-full h-full" viewBox="0 0 600 540" fill="none">
+          <svg className="absolute inset-0 w-full h-full" viewBox="0 0 600 420" fill="none">
             {CONNECTORS.map((c, i) => (
               <path
                 key={c.id}
