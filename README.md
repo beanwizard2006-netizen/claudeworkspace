@@ -14,6 +14,33 @@ npm run dev
 
 Open http://localhost:5173 (optimized for desktop, 1280×800 and up).
 
+## Deploy as a Streamlit app
+
+The prototype is a React/Vite SPA, so the Streamlit deployment embeds a prebuilt,
+fully self-contained single-file bundle (`dist-single/index.html` — all JS, CSS and
+fonts inlined) inside a full-bleed Streamlit component. No backend or API is needed;
+the whole experience runs client-side inside the embed.
+
+Run it locally:
+
+```bash
+npm install
+npm run build:single      # writes the self-contained dist-single/index.html
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+Deploy on **Streamlit Community Cloud** (free):
+
+1. Push this repo to GitHub (already done on the working branch).
+2. Go to https://share.streamlit.io → **Create app** → **Deploy a public app from GitHub**.
+3. Pick this repository and branch; set **Main file path** to `streamlit_app.py`.
+4. Click **Deploy**. Streamlit installs `requirements.txt` and serves the app.
+
+Streamlit Cloud does **not** run `npm`, so the built `dist-single/index.html` is
+committed to the repo. After changing the React source, re-run `npm run build:single`
+and commit the regenerated bundle, then redeploy.
+
 ## What it demonstrates
 
 - **The Console** — the live application: a breathing Use-Case Context Graph fed in
